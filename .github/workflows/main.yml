@@ -1,0 +1,35 @@
+name: Generate 4-Digit Pin and Complete Purchase Simulation
+
+on:
+  workflow_dispatch:  # Manual trigger
+
+jobs:
+  generate_pin_job:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+
+    - name: Start Purchase and Pin Generation Process
+      run: echo "Starting purchase and pin generation process..."
+
+    - name: Simulate Purchase Completion
+      run: |
+        echo "Purchase successfully completed."
+    
+    - name: Generate 4-Digit Pin
+      id: generate_pin
+      run: |
+        PIN=$(shuf -i 1000-9999 -n 1)
+        echo "Generated Pin: $PIN"
+        echo "::set-output name=pin::$PIN"
+
+    - name: Simulate Pin Generation Delay (40 seconds)
+      run: |
+        echo "Generating pin, please wait up to 40 seconds..."
+        sleep 40
+        echo "Pin generation completed."
+
+    - name: Complete Process
+      run: echo "Process done successfully with pin ${{ steps.generate_pin.outputs.pin }}."
